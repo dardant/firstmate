@@ -7,6 +7,8 @@
 # Split-file weights for fm-watch-triage-busy, fm-captain-hold-teardown, and the
 # reduced watch-triage/captain-hold parents are proportional splits of those
 # parent measurements, pending a refresh from green CI.
+# Fork-only rows (fm-spawn-claude-child-session, fm-spawn-claude-transcript-live-e2e)
+# come from the fork's green dardant/firstmate CI runs 36328986646 37661823216.
 path	duration_ms
 tests/fm-afk-contract.test.sh	13161
 tests/fm-afk-inject-e2e.test.sh	41468
@@ -275,6 +277,8 @@ tests/fm-sessionstart-instruction-refresh-live-e2e.test.sh	189
 tests/fm-sessionstart-nudge.test.sh	82311
 tests/fm-shared-captain-inheritance.test.sh	10514
 tests/fm-spawn-batch.test.sh	3836
+tests/fm-spawn-claude-child-session.test.sh	17435
+tests/fm-spawn-claude-transcript-live-e2e.test.sh	44
 tests/fm-spawn-compact-adviser-disable-remote.test.sh	80936
 tests/fm-spawn-compact-adviser-disable.test.sh	47269
 tests/fm-spawn-dispatch-profile.test.sh	534028

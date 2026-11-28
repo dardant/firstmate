@@ -169,11 +169,11 @@ SH
 }
 
 # make_herdr_owned_server_fakebin: a stateful server stub for the ownership
-# markers. `status` reports its socket in $FM_HERDR_SESSION_DIR, reports running while $FM_HERDR_SERVER_MARKER exists and counts each
-# read in $FM_HERDR_STATUS_COUNT, and `server` records its launch in
-# $FM_HERDR_START_LOG. A `sleep` stub returns at once and counts each wait in
-# $FM_HERDR_SLEEP_COUNT; when $FM_HERDR_FLIP_AFTER is set, the wait with that
-# number applies $FM_HERDR_FLIP: `up` brings the server up and ends the
+# markers. `status` reports its socket in $FAKE_HERDR_SESSION_DIR, reports running while $FAKE_HERDR_SERVER_MARKER exists and counts each
+# read in $FAKE_HERDR_STATUS_COUNT, and `server` records its launch in
+# $FAKE_HERDR_START_LOG. A `sleep` stub returns at once and counts each wait in
+# $FAKE_HERDR_SLEEP_COUNT; when $FAKE_HERDR_FLIP_AFTER is set, the wait with that
+# number applies $FAKE_HERDR_FLIP: `up` brings the server up and ends the
 # replacement, `clear` only ends the replacement, mimicking an owner that
 # finishes its work while Firstmate waits.
 make_herdr_owned_server_fakebin() {  # <dir> -> echoes fakebin dir
@@ -184,27 +184,27 @@ make_herdr_owned_server_fakebin() {  # <dir> -> echoes fakebin dir
 set -u
 case "${1:-} ${2:-}" in
   "status --json")
-    echo $(( $(cat "$FM_HERDR_STATUS_COUNT" 2>/dev/null || echo 0) + 1 )) > "$FM_HERDR_STATUS_COUNT"
-    if [ -e "$FM_HERDR_SERVER_MARKER" ]; then
-      printf '{"server":{"running":true,"socket":"%s/herdr.sock"}}\n' "$FM_HERDR_SESSION_DIR"
+    echo $(( $(cat "$FAKE_HERDR_STATUS_COUNT" 2>/dev/null || echo 0) + 1 )) > "$FAKE_HERDR_STATUS_COUNT"
+    if [ -e "$FAKE_HERDR_SERVER_MARKER" ]; then
+      printf '{"server":{"running":true,"socket":"%s/herdr.sock"}}\n' "$FAKE_HERDR_SESSION_DIR"
     else
-      printf '{"server":{"running":false,"socket":"%s/herdr.sock"}}\n' "$FM_HERDR_SESSION_DIR"
+      printf '{"server":{"running":false,"socket":"%s/herdr.sock"}}\n' "$FAKE_HERDR_SESSION_DIR"
     fi
     ;;
   server*)
-    echo started >> "$FM_HERDR_START_LOG"
-    : > "$FM_HERDR_SERVER_MARKER"
+    echo started >> "$FAKE_HERDR_START_LOG"
+    : > "$FAKE_HERDR_SERVER_MARKER"
     ;;
 esac
 SH
   cat > "$fb/sleep" <<'SH'
 #!/usr/bin/env bash
 set -u
-n=$(( $(cat "$FM_HERDR_SLEEP_COUNT" 2>/dev/null || echo 0) + 1 ))
-echo "$n" > "$FM_HERDR_SLEEP_COUNT"
-if [ -n "${FM_HERDR_FLIP_AFTER:-}" ] && [ "$n" -eq "$FM_HERDR_FLIP_AFTER" ]; then
-  rm -f "$FM_HERDR_SESSION_DIR/firstmate-server-replacing"
-  [ "${FM_HERDR_FLIP:-}" != up ] || : > "$FM_HERDR_SERVER_MARKER"
+n=$(( $(cat "$FAKE_HERDR_SLEEP_COUNT" 2>/dev/null || echo 0) + 1 ))
+echo "$n" > "$FAKE_HERDR_SLEEP_COUNT"
+if [ -n "${FAKE_HERDR_FLIP_AFTER:-}" ] && [ "$n" -eq "$FAKE_HERDR_FLIP_AFTER" ]; then
+  rm -f "$FAKE_HERDR_SESSION_DIR/firstmate-server-replacing"
+  [ "${FAKE_HERDR_FLIP:-}" != up ] || : > "$FAKE_HERDR_SERVER_MARKER"
 fi
 SH
   chmod +x "$fb/herdr" "$fb/sleep"
@@ -693,7 +693,7 @@ owns_session_case() {  # <process-info-body|-> <pid> [process-info-exit]
   [ "$1" = - ] || printf '%s\n' "$1" > "$resp/1.out"
   [ -z "${3:-}" ] || printf '%s\n' "$3" > "$resp/1.exit"
   fb=$(make_herdr_fakebin "$dir")
-  PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" \
+  PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" \
     bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_pane_owns_session fmtest w1:p2 "$1"' "$ROOT" "$2"
 }
 
@@ -739,7 +739,7 @@ pane_agent_session_ref_read() {  # <agent-get-body> [exit-status]
   printf '%s\n' "$1" > "$resp/1.out"
   [ -z "${2:-}" ] || printf '%s\n' "$2" > "$resp/1.exit"
   fb=$(make_herdr_fakebin "$dir")
-  PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" \
+  PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" \
     bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_pane_agent_session_ref fmtest w1:p2' "$ROOT"
 }
 
@@ -957,7 +957,7 @@ exec "$real_jq" "\$@"
 SH
   chmod +x "$fb/jq"
   : > "$dir/jq-calls"
-  PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_IDLE_SHELL_PROOF_POLLS=1 \
+  PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_IDLE_SHELL_PROOF_POLLS=1 \
     bash -c '. "$0/bin/backends/herdr.sh"
       v=$(fm_backend_herdr_pane_process_state fmtest w1:p2)
       printf "%s %s" "$v" "$(wc -l < "$1" | tr -d " ")"' "$ROOT" "$dir/jq-calls"
@@ -1404,7 +1404,7 @@ test_launcher_identity_refuses_a_stale_pane_id() {
       empty-tab) printf '{"result":{"pane":{"pane_id":"w7:p3","tab_id":"","workspace_id":"w7"}}}\n' > "$resp/2.out" ;;
     esac
     fb=$(make_herdr_fakebin "$dir")
-    out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" \
+    out=$( PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" \
       HERDR_ENV=1 HERDR_PANE_ID=w7:p3 HERDR_SESSION=fmtest HERDR_SOCKET_PATH=/tmp/fm-herdr-unit/fmtest.sock \
       bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_launcher_identity fmtest' "$ROOT" 2>&1 )
     status=$?
@@ -1576,8 +1576,8 @@ run_owned_server_ensure() {  # <dir> [NAME=value...]
   (
     # shellcheck disable=SC2163 # each argument is a NAME=value assignment.
     [ "$#" -eq 0 ] || export "$@"
-    PATH="$fb:$PATH" FM_HERDR_SESSION_DIR="$dir/session" FM_HERDR_SERVER_MARKER="$dir/running" \
-      FM_HERDR_STATUS_COUNT="$dir/status-count" FM_HERDR_SLEEP_COUNT="$dir/sleep-count" FM_HERDR_START_LOG="$dir/starts" \
+    PATH="$fb:$PATH" FAKE_HERDR_SESSION_DIR="$dir/session" FAKE_HERDR_SERVER_MARKER="$dir/running" \
+      FAKE_HERDR_STATUS_COUNT="$dir/status-count" FAKE_HERDR_SLEEP_COUNT="$dir/sleep-count" FAKE_HERDR_START_LOG="$dir/starts" \
       bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_server_ensure fmtest' "$ROOT" 2>&1
   )
 }
@@ -1624,7 +1624,7 @@ test_server_ensure_waits_out_a_server_replacement() {
   local dir out status
   dir="$TMP_ROOT/server-owned-replacing"; mkdir -p "$dir/session"
   : > "$dir/session/firstmate-server-replacing"
-  out=$(run_owned_server_ensure "$dir" FM_HERDR_FLIP_AFTER=3 FM_HERDR_FLIP=up)
+  out=$(run_owned_server_ensure "$dir" FAKE_HERDR_FLIP_AFTER=3 FAKE_HERDR_FLIP=up)
   status=$?
   expect_code 0 $status "server_ensure should proceed once the replaced server reports running: $out"
   [ ! -e "$dir/starts" ] || fail "server_ensure started a server during a replacement"
@@ -1637,7 +1637,7 @@ test_server_ensure_holds_callers_off_a_running_server_during_a_replacement() {
   dir="$TMP_ROOT/server-owned-replacing-running"; mkdir -p "$dir/session"
   : > "$dir/session/firstmate-server-replacing"
   : > "$dir/running"
-  out=$(run_owned_server_ensure "$dir" FM_HERDR_FLIP_AFTER=4 FM_HERDR_FLIP=clear)
+  out=$(run_owned_server_ensure "$dir" FAKE_HERDR_FLIP_AFTER=4 FAKE_HERDR_FLIP=clear)
   status=$?
   expect_code 0 $status "server_ensure should proceed once the replacement marker clears: $out"
   [ ! -e "$dir/starts" ] || fail "server_ensure started a server during a replacement"
@@ -1649,7 +1649,7 @@ test_server_ensure_resumes_ownership_after_a_replacement_clears() {
   local dir out status
   dir="$TMP_ROOT/server-owned-replacing-cleared"; mkdir -p "$dir/session"
   : > "$dir/session/firstmate-server-replacing"
-  out=$(run_owned_server_ensure "$dir" FM_HERDR_FLIP_AFTER=2 FM_HERDR_FLIP=clear)
+  out=$(run_owned_server_ensure "$dir" FAKE_HERDR_FLIP_AFTER=2 FAKE_HERDR_FLIP=clear)
   status=$?
   expect_code 0 $status "server_ensure should start its own server once a replacement ends with the server down: $out"
   [ "$(cat "$dir/starts" 2>/dev/null)" = started ] || fail "server_ensure did not start its own server after the replacement marker cleared"
@@ -3589,7 +3589,7 @@ jq -c --argjson at "$3" '
 SH
   chmod +x "$mover"
   fb=$(make_herdr_fakebin "$dir")
-  out=$(PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" FM_HERDR_SCRIPT_STATUS=1 \
+  out=$(PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" FAKE_HERDR_SCRIPT_STATUS=1 \
     FM_BACKEND_HERDR_WORKSPACE_MOVER="$mover" FM_FAKE_MOVER_LOG="$mover_log" FM_FAKE_BASE="$dir/base.json" \
     bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_projection_focus_snapshot() { printf "w1\tw1:t1"; }; fm_backend_herdr_projection_focus_restore() { return 0; }; fm_backend_herdr_projection_order_best_effort fmtest w9 firstmate w1 "$1"' "$ROOT" "$key" 2>&1)
   status=$?
@@ -4405,7 +4405,7 @@ cortex_composer_case() {  # <dir-suffix> <capture-body> <agent-json-or-error-bod
   printf '%s\n' "$3" > "$resp/2.out"
   printf '%s\n' "$3" > "$resp/3.out"
   fb=$(make_herdr_fakebin "$dir")
-  PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" \
+  PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" \
     bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_composer_state default:w1:p2' "$ROOT"
 }
 
@@ -4531,7 +4531,7 @@ test_composer_state_inactive_session_fails_fast_without_server_autostart() {
   # status --json reports stopped server
   printf '{"client":{"version":"0.7.1","protocol":14},"server":{"running":false}}\n' > "$resp/1.out"
   fb=$(make_herdr_fakebin "$dir")
-  out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" FM_HERDR_SCRIPT_STATUS=1 \
+  out=$( PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" FAKE_HERDR_SCRIPT_STATUS=1 \
     bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_composer_state nonexistent:w1:p2' "$ROOT" )
   status=$?
   [ "$status" -eq 0 ] || fail "composer_state should exit 0 on inactive session"
@@ -5054,7 +5054,7 @@ test_send_text_submit_refuses_confirming_enter_on_exit_picker() {
     'Enter to confirm · Esc to cancel' > "$resp/8.out"
   herdr_submit_preflight_prefix "$resp"
   fb=$(make_herdr_fakebin "$dir")
-  out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_SUBMIT_POLLS=1 \
+  out=$( PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_SUBMIT_POLLS=1 \
     TMPDIR="$dir/tmp" \
     bash -c '. "$0/bin/fm-backend.sh"; fm_backend_send_text_submit herdr default:w1:p2 "/exit" 3 0.01 0.01' "$ROOT" )
   enter_count=$(grep -c $'\x1f''pane'$'\x1f''send-keys'$'\x1f''w1:p2'$'\x1f''enter' "$log" || true)
@@ -5084,7 +5084,7 @@ test_blocked_submit_leaves_the_exit_picker_to_the_next_composer_read() {
     'Enter to confirm · Esc to cancel' > "$resp/8.out"
   herdr_submit_preflight_prefix "$resp"
   fb=$(make_herdr_fakebin "$dir")
-  out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_SUBMIT_POLLS=1 \
+  out=$( PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_SUBMIT_POLLS=1 \
     FM_COMPOSER_DIALOG_SINK="$dir/sink" \
     bash -c '. "$0/bin/fm-backend.sh"
       verdict=$(fm_backend_send_text_submit herdr default:w1:p2 "/exit" 3 0.01 0.01)
@@ -5687,7 +5687,7 @@ test_composer_state_claude_slash_popup_pushes_composer_above_tail_window() {
   dir="$TMP_ROOT/composer-claude-slash-popup"; mkdir -p "$dir/responses"; log="$dir/log"; resp="$dir/responses"; : > "$log"
   herdr_popup_composer_screen '/exit' > "$resp/1.out"
   fb=$(make_herdr_fakebin "$dir")
-  out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" \
+  out=$( PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" \
     bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_composer_state default:w1:p2' "$ROOT" )
   [ "$out" = pending ] || fail "a composer above a slash-command popup must read pending, got '$out'"
   grep -F $'\x1f''pane'$'\x1f''read'$'\x1f''w1:p2'$'\x1f''--source'$'\x1f''visible' "$log" >/dev/null \
@@ -5705,7 +5705,7 @@ test_send_text_submit_claude_slash_popup_composer_is_still_proven_and_submitted(
   printf '{"result":{"agent":{"agent_status":"working"}}}\n' > "$resp/7.out"
   herdr_popup_composer_screen "$text" > "$resp/4.out"
   fb=$(make_herdr_fakebin "$dir")
-  out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_SUBMIT_POLLS=1 \
+  out=$( PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_SUBMIT_POLLS=1 \
     bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_send_text_submit default:w1:p2 "$1" 3 0.01 0.01' "$ROOT" "$text" )
   [ "$out" = empty ] || fail "a composer proven above a slash-command popup must be submitted, got '$out'"
   enter_count=$(grep -c $'\x1f''pane'$'\x1f''send-keys'$'\x1f''w1:p2'$'\x1f''enter' "$log")
@@ -5746,14 +5746,14 @@ test_composer_content_claude_2_1_291_marked_popup_row_is_not_the_composer() {
     dir="$TMP_ROOT/composer-claude-2-1-291-popup-$name"; mkdir -p "$dir/responses"; log="$dir/log"; resp="$dir/responses"; : > "$log"
     herdr_popup_capture "$name" > "$resp/1.out"
     fb=$(make_herdr_fakebin "$dir")
-    out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" \
+    out=$( PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" \
       bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_composer_content default:w1:p2' "$ROOT" )
     [ "$out" = "$want" ] || fail "$name: the composer read must be '$want', not the popup list, got '$out'"
     printf '%s\n' "$out" | grep -F 'Exit the CLI' >/dev/null && fail "$name: the popup list leaked into the composer read"
     dir="$TMP_ROOT/composer-state-claude-2-1-291-popup-$name"; mkdir -p "$dir/responses"; log="$dir/log"; resp="$dir/responses"; : > "$log"
     herdr_popup_capture "$name" > "$resp/1.out"
     fb=$(make_herdr_fakebin "$dir")
-    out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" \
+    out=$( PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" \
       bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_composer_state default:w1:p2' "$ROOT" )
     [ "$out" = pending ] || fail "$name: a typed command above its popup must read pending, got '$out'"
   done
@@ -5771,7 +5771,7 @@ test_send_text_submit_claude_2_1_291_marked_popup_row_is_proven_and_submitted() 
     printf '{"result":{"agent":{"agent_status":"working"}}}\n' > "$resp/7.out"
     herdr_popup_capture "$name" > "$resp/4.out"
     fb=$(make_herdr_fakebin "$dir")
-    out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_SUBMIT_POLLS=1 \
+    out=$( PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_SUBMIT_POLLS=1 \
       bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_send_text_submit default:w1:p2 "$1" 3 0.01 0.01' "$ROOT" "$text" )
     [ "$out" = empty ] || fail "$name: a typed $text proven above its marked popup row must be submitted, got '$out'"
     enter_count=$(grep -c $'\x1f''pane'$'\x1f''send-keys'$'\x1f''w1:p2'$'\x1f''enter' "$log")
@@ -5794,7 +5794,7 @@ test_send_text_submit_claude_2_1_291_popup_still_refuses_a_partial_payload() {
     printf '  \xe2\x9d\xaf\n' > "$resp/6.out"
     printf '{"result":{"agent":{"agent_status":"working"}}}\n' > "$resp/7.out"
     fb=$(make_herdr_fakebin "$dir")
-    out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_SUBMIT_POLLS=1 \
+    out=$( PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_SUBMIT_POLLS=1 \
       bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_send_text_submit default:w1:p2 "$1" 3 0.01 0.01' "$ROOT" "$text" )
     [ "$out" = send-failed ] || fail "$name: a partial payload ('$composer') under the popup must report send-failed, got '$out'"
     enter_count=$(grep -c $'\x1f''pane'$'\x1f''send-keys'$'\x1f''w1:p2'$'\x1f''enter' "$log")
@@ -5831,7 +5831,7 @@ test_send_text_submit_claude_grey_slash_command_is_proven_and_submitted() {
   printf '{"result":{"agent":{"agent":"claude","agent_status":"idle"}}}\n' > "$resp/5.out"
   printf '{"result":{"agent":{"agent_status":"working"}}}\n' > "$resp/7.out"
   fb=$(make_herdr_fakebin "$dir")
-  out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_SUBMIT_POLLS=1 \
+  out=$( PATH="$fb:$PATH" FAKE_HERDR_LOG="$log" FAKE_HERDR_RESPONSES="$resp" FM_BACKEND_HERDR_SUBMIT_POLLS=1 \
     bash -c '. "$0/bin/backends/herdr.sh"; fm_backend_herdr_send_text_submit default:w1:p2 "$1" 3 0.01 0.01' "$ROOT" "$text" )
   [ "$out" = empty ] || fail "a typed /exit drawn in Claude's grey slash-command colour must be proven and submitted, got '$out'"
   enter_count=$(grep -c $'\x1f''pane'$'\x1f''send-keys'$'\x1f''w1:p2'$'\x1f''enter' "$log")

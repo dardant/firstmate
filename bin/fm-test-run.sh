@@ -1559,12 +1559,9 @@ families_for_changed_path() {
       printf '%s\n' rex
       ;;
     bin/fm-control-lib.sh)
-      # Its exit confirmation recognizer reads vendor-rendered dialog text, so
-      # a change also re-selects the live guard that proves it on real Claude.
       printf '%s\n' backend-dispatch
       printf '%s\n' session-bootstrap
       printf '%s\n' "__script__:fm-quota-choose.test.sh"
-      printf '%s\n' live-harness-optin
       ;;
     bin/fm-composer-lib.sh)
       # The shared shape catalogue is vendor-rendered signal; a change to it

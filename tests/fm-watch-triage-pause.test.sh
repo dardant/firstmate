@@ -76,7 +76,7 @@ finish_stale_round() {  # <dir> <window> <text> [env assignments...]
   local dir=$1 window=$2 text=$3 state key pid
   shift 3
   state="$dir/state"
-  key=$(printf '%s' "$window" | tr ':/.' '___')
+  key=$(watch_window_key "$window")
   printf '%s' "$text" > "$dir/pane.txt"
   printf '%s' "$(hash_text "$text")" > "$state/.hash-$key"
   printf '1\n' > "$state/.count-$key"
@@ -115,7 +115,7 @@ finish_stale_reseen() {  # <dir> <task>
 test_finish_on_record_redrawing_pane_stays_quiet() {
   local dir state window key idle
   window="test:fm-held-pr"
-  key=$(printf '%s' "$window" | tr ':/.' '___')
+  key=$(watch_window_key "$window")
   idle='state: done · source: status-log · PR https://example.invalid/pull/1 checks green · run still monitoring PR'
   dir=$(finish_stale_case held-pr "$window" \
     'kind=ship\nmode=no-mistakes\npr=https://example.invalid/pull/1\n' \
@@ -170,7 +170,7 @@ test_finish_on_record_redrawing_pane_stays_quiet() {
 test_finished_pr_ship_ci_rearm_defers_wedge() {
   local dir state window key awaiting waited
   window="test:fm-rearmed-pr"
-  key=$(printf '%s' "$window" | tr ':/.' '___')
+  key=$(watch_window_key "$window")
   awaiting='state: working · source: run-step · ci running · ci: awaiting checks · status-log superseded by active run · run: 01RUNCIREARM'
   dir=$(finish_stale_case rearmed-pr "$window" \
     'kind=ship\nmode=no-mistakes\npr=https://example.invalid/pull/3\n' \
@@ -239,7 +239,7 @@ test_finished_pr_ship_ci_rearm_defers_wedge() {
 test_finished_pr_ship_later_run_failure_still_alarms() {
   local dir state window key verdict
   window="test:fm-refailed-pr"
-  key=$(printf '%s' "$window" | tr ':/.' '___')
+  key=$(watch_window_key "$window")
   dir=$(finish_stale_case refailed-pr "$window" \
     'kind=ship\nmode=no-mistakes\npr=https://example.invalid/pull/5\n' \
     'working [at=1790200000]: validation started\ndone [at=1790200900]: PR https://example.invalid/pull/5 checks green\n')
@@ -285,7 +285,7 @@ test_absorbed_finish_stable_pane_rechecks_on_long_cadence() {
   text='idle composer, done'
   for task in stable-pr stable-scout; do
     window="test:fm-$task"
-    key=$(printf '%s' "$window" | tr ':/.' '___')
+    key=$(watch_window_key "$window")
     case "$task" in
       stable-pr)
         meta='kind=ship\nmode=no-mistakes\npr=https://example.invalid/pull/6\n'
@@ -340,7 +340,7 @@ test_finished_pr_ship_ci_rearm_busy_turn_still_escalates() {
   record_pi_busy "$state" rearmed-busy
   printf 'done [at=1790200900]: PR https://example.invalid/pull/4 checks green\n' > "$state/rearmed-busy.status"
   printf '%s' "$(seen_sig "$state/rearmed-busy.status")" > "$state/.seen-rearmed-busy_status"
-  key=$(printf '%s' "$window" | tr ':/.' '___')
+  key=$(watch_window_key "$window")
   printf '%s' "$(hash_text "Working...")" > "$state/.hash-$key"
   printf '1\n' > "$state/.count-$key"
   touch -t 200001010000 "$state/rearmed-busy.turn-ended"
@@ -420,7 +420,7 @@ test_finish_on_record_reopened_by_later_steer() {
 test_finished_scout_with_resolved_line_never_wedge_escalates() {
   local dir state window key text none
   window="test:fm-done-scout"
-  key=$(printf '%s' "$window" | tr ':/.' '___')
+  key=$(watch_window_key "$window")
   # What bin/fm-crew-state.sh reports for an idle crew whose last line is a
   # resolved decision: the resolved line is not a state, so no source names one.
   none='state: unknown · source: none · no current-state source available'
