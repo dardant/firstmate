@@ -1482,7 +1482,10 @@ _fm_composer_bare_row_framed() {  # <plain-screen> <glyph-row>
   [ "$row" -gt 0 ] || return 1
   line=$(_fm_composer_screen_row "$((row - 1))" "$plain")
   fm_composer_normalize_trim_var line
-  _fm_composer_pi_separator_row "$line" || return 1
+  _fm_composer_pi_separator_row "$line" || {
+    _fm_composer_bare_rule_sandwich "$plain" "$row"
+    return $?
+  }
   next=$((row + 1))
   while :; do
     line=$(_fm_composer_screen_row "$next" "$plain")

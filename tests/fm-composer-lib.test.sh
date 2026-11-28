@@ -230,6 +230,7 @@ test_matrix_claude_named_session_titled_rule() {
   # Herdr gives no cursor, so before the titled rule was recognized the
   # cursorless path saw only the lower rule, read the idle composer `unknown`,
   # and the away-mode injector deferred every escalation on a named primary.
+  local FM_COMPOSER_HARNESS=claude
   local rule titled multi idle ghost typed out claude_idle pi_idle
   claude_idle=$(printf 'claude\tidle'); pi_idle=$(printf 'pi\tidle')
   rule='────────────────────────────────'

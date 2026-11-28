@@ -374,6 +374,17 @@ owner_of() {  # <target> <harness>
   fm_backend_pane_harness_state tmux "$1" "$2"
 }
 
+ln -s "$STANDIN_BIN" "$LAB/bin/agy"
+ln -s "$STANDIN_BIN" "$LAB/bin/agy-helper"
+new_window agy "$LAB/bin/agy" 900
+wait_for_state "$SESSION:agy" alive || fail "agy must reach its foreground process"
+new_window agy-helper "$LAB/bin/agy-helper" 900
+wait_for_state "$SESSION:agy-helper" ambiguous || fail "agy-helper must remain a non-harness"
+[ "$(owner_of "$SESSION:agy" agy)" = owned ] || fail "agy must own its foreground pane"
+[ "$(owner_of "$SESSION:agy-helper" agy)" = foreign ] || fail "agy-helper must not own an agy pane"
+[ "$(owner_of "$SESSION:idle" agy)" = foreign ] || fail "a shell must not own an agy pane"
+[ "$(owner_of "$SESSION:agent" agy)" = foreign ] || fail "Claude must not own an agy pane"
+
 [ "$(owner_of "$SESSION:agent" claude)" = owned ] \
   || fail "a claude-named foreground process must own its pane for claude"
 [ "$(owner_of "$SESSION:agent" codex)" = foreign ] \

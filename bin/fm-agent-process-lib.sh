@@ -140,7 +140,7 @@ fm_agent_process_classify() {  # <name> <argv0> <args> [pid] -> agent|shell|othe
 # an unverified harness owns a process.
 fm_agent_harness_family() {  # <harness>
   case "${1:-}" in
-    claude|codex|opencode|grok|kimi|omp|cursor) printf '%s' "$1" ;;
+    claude|codex|opencode|grok|kimi|omp|cursor|agy) printf '%s' "$1" ;;
     pi|pi-signed) printf 'pi' ;;
     *) return 1 ;;
   esac
@@ -177,6 +177,7 @@ fm_agent_process_harness_family() {  # <name> <argv0> <args>
       *kimi*) printf 'kimi'; return 0 ;;
       pi|pi-signed|pi-launcher|Pi) printf 'pi'; return 0 ;;
       omp) printf 'omp'; return 0 ;;
+      agy) printf 'agy'; return 0 ;;
     esac
     if found=$(fm_harness_path_name "$surface"); then
       fm_agent_harness_family "$found"
