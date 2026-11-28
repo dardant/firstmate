@@ -1,0 +1,36 @@
+## fm-control.sh s1 exit (real Claude crewmate idle with a background 'sleep 900' job)
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.YHpjjx
+error: task s1 is blocked on a prompt: Claude background-task exit picker. Refusing to type Enter into it.
+CTL_RC=1
+## worker pane immediately after:
+● I started one background sleep 900 job (ID bqyudn0mi) at epoch 1795891970. I'm leaving it running and going idle, without waiting on it, killing it or writing
+  a report, as the spec asks.
+  Before starting it, I appended a paused line to the status file, with a recheck time of 2026-11-28T19:08Z. The brief requires that line whenever a turn ends
+  with my own background job still running. The steering inbox was empty.
+✻ Sautéed for 16s · done 1:52 PM · 1 shell still running
+❯ /exit
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Background work is running
+  The following will stop when you exit:
+  shell · sleep 900
+  ❯ 1. Exit and stop tasks
+    2. Move to background and exit
+    3. Stay
+  Enter to confirm · Esc to cancel
+## worker process still alive?
+2437886 claude --dangerously-skip-permissions --add-dir /tmp/fm-lab.YHpjjx/state
+2438764 sleep 900
+
+## second fm-control.sh s1 exit while the picker is already open
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.YHpjjx
+error: task s1 is blocked on a prompt: Claude background-task exit picker. Refusing to type Enter into it.
+CTL_RC=1
+pane unchanged by the refused call: yes
+  Background work is running
+  The following will stop when you exit:
+  shell · sleep 900
+  ❯ 1. Exit and stop tasks
+    2. Move to background and exit
+    3. Stay
+  Enter to confirm · Esc to cancel
+2438764 sleep 900

@@ -1,0 +1,16 @@
+## Away daemon (fm-afk-start.sh, FM_DAEMON_PRIMARY_HARNESS=claude) whose supervisor pane %3 is an interactive bash with a bare themed '❯ ' prompt (the primary 'exited to a shell')
+## escalation appended to fake-c1.status: done: PR https://example.test/pr/102 $(touch /tmp/fm-lab.YHpjjx/pwned)
+## daemon log since start:
+[2026-11-28T13:56:11-0500] daemon starting (pid 2476470); target=%3; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=0s
+[2026-11-28T13:57:00-0500] wake: signal: /tmp/fm-lab.YHpjjx/state/fake-c1.status
+[2026-11-28T13:57:01-0500] self-handle: signal: /tmp/fm-lab.YHpjjx/state/fake-c1.status -> signal already escalated (catch-all scan): fake-c1.status: done: PR https://example.test/pr/101 $(touch /tmp/fm-lab.YHpjjx/pwned)
+[2026-11-28T13:57:02-0500] wake: heartbeat
+[2026-11-28T13:57:03-0500] wake force-self (FM_INJECT_SKIP): heartbeat
+[2026-11-28T13:58:09-0500] wake: signal: /tmp/fm-lab.YHpjjx/state/fake-c1.status
+[2026-11-28T13:58:10-0500] escalate: signal: /tmp/fm-lab.YHpjjx/state/fake-c1.status -> fake-c1.status: done: PR https://example.test/pr/102 $(touch /tmp/fm-lab.YHpjjx/pwned)
+[2026-11-28T13:58:10-0500] inject refused: supervisor pane is not owned by the primary harness (harness=claude owner=foreign); a shell or other program would receive the digest
+[2026-11-28T13:58:15-0500] inject refused: supervisor pane is not owned by the primary harness (harness=claude owner=foreign); a shell or other program would receive the digest
+## command-substitution file exists? no
+## escalation still buffered: 'fake-c1.status: done: PR https://example.test/pr/102 $(touch /tmp/fm-lab.YHpjjx/pwned)'
+## shell pane capture (nothing typed):
+❯

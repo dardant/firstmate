@@ -1,0 +1,24 @@
+## window shell1 capture:
+❯
+composer_state(claude)=unknown  pane_harness_state(claude)=foreign
+
+## window shell2 capture:
+────────────────────────────────────────────── fm-lab-named ─
+❯
+composer_state(claude)=unknown  pane_harness_state(claude)=foreign
+
+## window shell3 capture:
+────────────────────────────────────────
+❯ printf "\n────────────────────────────────────────\n"
+────────────────────────────────────────
+────────────────────────────────────────
+❯
+composer_state(claude)=unknown  pane_harness_state(claude)=foreign
+
+## window mimic capture:
+────────────────────────────────────────────────────────────
+❯
+────────────────────────────────────────────────────────────
+composer_state(claude)=empty  pane_harness_state(claude)=foreign
+
+## real Claude primary: pane_harness_state(claude)=owned  pane_harness_state(codex)=foreign

@@ -1,0 +1,59 @@
+## Real Claude Code v2.1.282 primary launched as: claude -n fm-lab-named (lab tmux socket fm-lab)
+## pane capture:
+ ▐▛███▛█   Claude Code v2.1.282
+▝▜██████▀  Opus 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   ~/.no-mistakes/worktrees/a2097c65a770/01M8HQ58XEZN6HVWA7RVVCVPMQ
+
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── fm-lab-named ─
+❯ Try "fix typecheck errors"
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Opus 5.5 | 1M ctx
+  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## fm_backend_composer_state (FM_COMPOSER_HARNESS=claude), idle composer:
+pre-fix fa06ed46: unknown
+target  ff568cd6: empty
+## after typing 'draft words do not send' (no Enter):
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── fm-lab-named ─
+❯ draft words do not send
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Opus 5.5 | 1M ctx
+target ff568cd6: pending
+after clear: empty

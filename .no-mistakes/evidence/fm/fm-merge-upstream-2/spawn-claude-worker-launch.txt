@@ -1,0 +1,26 @@
+## bin/fm-spawn.sh s1 <lab>/projects/demo --scout --harness claude --backend tmux (run from lab tmux window; tmux server env carries CLAUDE_CODE_CHILD_SESSION=1 from a Claude primary)
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.YHpjjx
+spawned s1 harness=claude kind=scout window=primary:fm-s1 worktree=/tmp/fm-lab.YHpjjx/pool/.treehouse/demo-23a39d/1/demo
+SPAWN_RC=0
+## state/s1.meta
+window=primary:fm-s1
+endpoint_task_id=s1
+worktree=/tmp/fm-lab.YHpjjx/pool/.treehouse/demo-23a39d/1/demo
+project=/tmp/fm-lab.YHpjjx/projects/demo
+harness=claude
+approval_mode=bypass
+kind=scout
+tasktmp=/tmp/fm-s1
+model=default
+effort=default
+busy_gen=g1795891961.2436826.13377
+spawn_gen=s1795891961.2434656.30402
+## worker claude argv --settings:
+{"feedbackDrafts":"off","attribution":{"commit":"","pr":"","sessionUrl":false},"autoCompactEnabled":true}
+## CLAUDE_CODE_CHILD_SESSION in worker's parent shell: CLAUDE_CODE_CHILD_SESSION=1
+## CLAUDE_CODE_CHILD_SESSION in worker claude process: unset
+## worker transcript written:
+total 260
+drwx------   2 dardan dardan   4096 Nov 28 13:52 .
+drwx------ 136 dardan dardan  45056 Nov 28 13:52 ..
+-rw-------   1 dardan dardan 211891 Nov 28 13:52 d2632ace-a222-45cb-9491-4d5d6e5f4581.jsonl

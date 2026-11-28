@@ -1,0 +1,57 @@
+## Real Claude Code primary 'claude -n fm-lab-named' on lab home with config/supervision-host-off; captain typed /afk; daemon started via start-native + fm-afk-start.sh in Claude's background tool.
+## Escalation: state/fake-c1.status <- 'done: PR https://example.test/pr/100'
+## .supervise-daemon.log:
+[2026-11-28T13:46:52-0500] daemon starting (pid 2382053); target=%0; target_source=TMUX_PANE; backend=tmux; backend_source=TMUX_PANE; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-11-28T13:49:04-0500] wake: signal: /tmp/fm-lab.YHpjjx/state/fake-c1.status
+[2026-11-28T13:49:05-0500] escalate: signal: /tmp/fm-lab.YHpjjx/state/fake-c1.status -> fake-c1.status: done: PR https://example.test/pr/100
+## operational-inbox record:
+⁣FIRSTMATE_OP: v1 away-supervisor: Supervisor escalate (1 event(s)): fake-c1.status: done: PR https://example.test/pr/100 (pre-read; re-arm not needed — watcher daemon-managed)
+## escalation buffer after delivery (empty = delivered): ''
+## primary pane capture (scrollback):
+ ▐▛███▛█   Claude Code v2.1.282
+▝▜██████▀  Opus 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   ~/.no-mistakes/worktrees/a2097c65a770/01M8HQ58XEZN6HVWA7RVVCVPMQ
+❯ /afk lab validation: nothing to act on, just hold everything for my return
+● Bash(bin/fm-afk-launch.sh enter --words "lab validation: nothing to act on, just hold everything for my return" 2>&1)
+  ⎿  Away posture recorded at 2026-11-28T18:46:36Z: hold-for-return only. No phone channel is configured; anything that needs you waits for your return. Yo
+     ur away instructions are recorded verbatim; the away session will carry them out where it can, and anything it is unsure of, or that needs you, waits
+     for your return. Destructive, irreversible, and security-sensitive actions are never pre-authorizable, whatever the words say. Expected return: not gi
+     … +8 lines (ctrl+o to expand)
+  ⎿  Allowed by auto mode classifier
+  Listed 2 directories (ctrl+o to expand)
+● Bash(ls -a "$FM_HOME/state"; bin/fm-afk-launch.sh start-native 2>&1)
+  ⎿  .
+     ..
+     .afk-contract
+  ⎿  Allowed by auto mode classifier
+● Bash(FM_AFK_STATE_PREPARED=1 bin/fm-afk-start.sh)
+  ⎿  Running in the background (↓ to manage)
+  ⎿  Allowed by auto mode classifier
+  Listed 1 directory (ctrl+o to expand)
+● Captain, you're now in away mode and the away session is running in the background, monitoring the lab home.
+  Your instructions, as I read them: this is a lab validation run with no work to act on. So nothing gets dispatched, merged or decided while you're gone.
+  Anything that comes up gets recorded and waits for you.
+  - Reach: I can only hold things for your return. There's no phone channel, so nothing will reach you while you're away.
+  - Expected return: you didn't give one.
+  - Spend cap: 4 workers at once. It won't matter here, since nothing will be dispatched.
+  - Never allowed while away: destructive, irreversible or security-sensitive actions, whatever the instructions say.
+  Every part of your instructions can be carried out while you're away, because they only ask me to hold.
+  Your next ordinary message counts as your return. At that point I'll stop the away session and give you a summary of anything that came up.
+✻ Brewed for 29s · done 1:47 PM · 1 shell still running
+❯ : Firstmate operational input waiting: read '/tmp/fm-lab.YHpjjx/state/operational-inbox/1795891841-568bc5a0408c6c0c.msg' and handle its contents as Firstmate
+  operational input.
+● Bash(bin/fm-operational-input.sh open '/tmp/fm-lab.YHpjjx/state/operational-inbox/1795891841-568bc5a0408c6c0c.msg' 2>&1)
+  ⎿  Supervisor escalate (1 event(s)): fake-c1.status: done: PR https://example.test/pr/100 (pre-read; re-arm not needed — watcher daemon-managed)
+  ⎿  Allowed by auto mode classifier
+● Bash(bin/fm-crew-state.sh fake-c1 2>&1 | head -30)
+  ⎿  state: unknown · source: none · no metadata for fake-c1
+  ⎿  Allowed by auto mode classifier
+● Captain, still in away mode. A lab test worker reported a finished PR: https://example.test/pr/100. This home has no record of that worker, which fits it
+  being a lab test. Your instructions were to hold everything, so I haven't merged, reviewed or cleaned anything up. The PR will be waiting for you when you're
+  back.
+✻ Brewed for 13s · done 1:50 PM · 1 shell still running
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── fm-lab-named ─
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Opus 5.5 | 1M ctx | 937k left (93%)
+  ⏵⏵ auto mode on · 1 shell · ← for agents

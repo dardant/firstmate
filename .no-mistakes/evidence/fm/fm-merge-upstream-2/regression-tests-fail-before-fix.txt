@@ -1,0 +1,6 @@
+## pre-fix libs (fa06ed46) with ff568cd6 tests
+### tests/fm-tmux-agent-liveness.test.sh
+not ok - agy must own its foreground pane
+rc=
+### tests/fm-composer-lib.test.sh
+not ok - named claude idle on herdr: expected empty, got 'unknown'

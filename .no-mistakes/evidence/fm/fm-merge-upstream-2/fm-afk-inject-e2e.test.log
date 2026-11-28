@@ -1,0 +1,6 @@
+ok - Scenario A: partial input defers injection; doorbell arrives clean after idle
+ok - Scenario B: swallowed Enter retries Enter only and delivers exactly one doorbell
+ok - Scenario C: a normal captain status delivers exactly one clean doorbell
+ok - Scenario D: a claude primary receives one plain doorbell whose record the away-mode return check reads as internal
+ok - Scenario E: a bare-❯ shell in the supervisor pane is refused; nothing is typed or executed and the escalation stays buffered
+all e2e injection tests passed
