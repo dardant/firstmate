@@ -2245,8 +2245,10 @@ assert_attribution_policy_absent() {  # <launch-command> <what>
 # own sessions. A spawned worker inherits that scope, so without its own
 # per-launch override it parks at the context limit instead of compacting.
 assert_auto_compaction_enabled() {  # <launch-command> <what>
-  local launch=$1 what=$2
-  assert_contains "$launch" '"autoCompactEnabled":true' "$what launch does not enable auto-compaction"
+  local launch=$1 what=$2 settings
+  settings=$(claude_settings_json_arg "$launch")
+  printf '%s' "$settings" | jq -e '.autoCompactEnabled == true' >/dev/null \
+    || fail "$what launch settings JSON does not enable auto-compaction: $settings"
 }
 
 test_claude_task_launch_carries_control_channel_authority() {

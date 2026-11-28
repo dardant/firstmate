@@ -1610,7 +1610,11 @@ mv -f "$TMP_ROOT/parent-ios-rex-good.meta" "$PARENT/state/ios.meta"
 # A named key reaches the rex endpoint through its recorded route: the parent's
 # fm-send crosses to the remote key verb, which must address the rex block from
 # that host's endpoint record rather than as a bare tmux-looking target.
+# The key guard reads the pane first and refuses one it cannot capture, since
+# a key could answer a harness launch dialog there, so the block shows a screen.
 : > "$REX_FAKE/keys"
+rex_key_target=$(sed -n 's/^remote_target=//p' "$PARENT/state/ios.meta" | tail -1)
+printf 'idle composer\n' > "$REX_FAKE/capture/${rex_key_target##*:}.txt"
 remote_env "$ROOT/bin/fm-send.sh" fm-ios --key Escape >"$TMP_ROOT/send-rex-key.out" 2>&1 \
   || fail "a key was not sent to the remote rex secondmate: $(cat "$TMP_ROOT/send-rex-key.out")"
 grep -qx escape "$REX_FAKE/keys" || fail "the remote rex endpoint never received the Escape key"
