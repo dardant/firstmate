@@ -55,7 +55,7 @@ The workspace-trust dialog is unaffected by the permission mode and still needs 
 When `/exit` is submitted while a background shell or background task is running, Claude does not exit.
 It renders "Background work is running", lists what will stop, and offers `1. Exit and stop tasks`, `2. Move to background and exit`, and `3. Stay`, with the pointer on the first choice and the footer `Enter to confirm · Esc to cancel` (verified live on 2.1.280 through Herdr 0.9.0).
 Left alone it waits indefinitely, so an exit that only waits for the agent to stop would give up with the old agent still running.
-`fm-control.sh <id> exit` and `relaunch` send no confirming Enter into that dialog: a retried Enter would confirm the selected row, so the run refuses with the dialog named and the exit ends `exit=unconfirmed` with the agent still running.
+`fm-control.sh <id> exit` and `relaunch` send no confirming Enter into that dialog and refuse as `blocked on a prompt`, leaving the agent running; [`docs/agent-control.md`](../../../../../docs/agent-control.md) owns that refusal.
 Resolve it by hand (answer the dialog in the pane, or stop the background work first), then re-run the verb.
 
 ## Composer ghost
