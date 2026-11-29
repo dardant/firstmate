@@ -7,8 +7,8 @@
 # agent's resume command there after a server restart. A ship tab opened in the
 # project and moved into its worktree by the interactive `treehouse get`
 # subshell keeps its root shell in the project, so a restart resumed the worker
-# in the primary checkout. bin/fm-spawn.sh now leases the worktree first and
-# opens the tab inside it (spawn_treehouse_lease_worktree).
+# in the primary checkout. bin/fm-spawn.sh now leases the worktree durably and
+# moves the pane's top-level shell into it (spawn_lease_herdr_slot).
 #
 # This drives the REAL bin/fm-spawn.sh against a real Treehouse pool in an
 # isolated lab, registers a Claude session reference on the task pane the way
